@@ -98,6 +98,15 @@ function AboutPage() {
       </section>
 
       <section className="space-y-3">
+        <h2 className="text-lg font-semibold">Privacy &amp; Optional Cloud Storage</h2>
+        <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl">
+          Guest mode: your data never leaves your browser. If you sign in and choose Save to cloud,
+          that project is stored in your account (protected by row-level security) and you can
+          delete it anytime. No generative AI: every tag traces to a named rule.
+        </p>
+      </section>
+
+      <section className="space-y-3">
         <h2 className="text-lg font-semibold">Honest Limitations</h2>
         <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl">
           ClariScope runs 100% client-side with deterministic regex patterns and curated lexicons

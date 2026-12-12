@@ -44,3 +44,13 @@ npm run lint
 - Deterministic regex and curated lexicons are used instead of an LLM: unusual phrasing may not be matched automatically and falls back safely to `Missing`.
 - Missed phrases can be promoted manually via **"Add as requirement"** in the Evidence Lens (validated by the 5-layer shield before saving).
 - Reply Merge, Conflict Resolution, Scope Lock, and the 25-case `/qa` + `/selfcheck` runner are reserved for **Round 3**.
+
+## Cloud (optional)
+
+Guest mode runs 100% in your browser (`localStorage` only, zero network requests). To enable optional Supabase cloud saving and `"My projects"`:
+
+1. Create a free Supabase project at [supabase.com](https://supabase.com).
+2. Run the SQL in [`supabase/schema.sql`](./supabase/schema.sql) in your Supabase **SQL Editor** to create the `projects` table and row-level security (RLS) policies.
+3. In **Authentication → URL Configuration**, add your app URLs (e.g. `http://localhost:5173/#/app` and `https://your-domain.vercel.app/#/app`) to **Redirect URLs**.
+4. Copy `.env.example` to `.env.local` (or set Environment Variables in Vercel) and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (never use a service-role key).
+5. Rebuild or redeploy. When both `VITE_SUPABASE_*` variables are absent, ClariScope silently stays in guest mode and hides all cloud UI.

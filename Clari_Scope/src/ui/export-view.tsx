@@ -117,9 +117,11 @@ export function ExportView({ onReset }: { onReset: () => void }) {
           <h2 className="font-display font-bold text-sm">Privacy &amp; Data Controls</h2>
         </div>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          All data stays in your browser (<code className="font-mono">localStorage</code> key{" "}
-          <code className="font-mono">clariscope.v1</code>). ClariScope makes zero network requests
-          and uses zero external APIs.
+          Guest mode: your data never leaves your browser (
+          <code className="font-mono">localStorage</code> key{" "}
+          <code className="font-mono">clariscope.v1</code>). If you sign in and choose Save to
+          cloud, that project is stored in your account (protected by row-level security) and you
+          can delete it anytime. No generative AI: every tag traces to a named rule.
         </p>
 
         <div className="flex flex-wrap gap-3 items-center">
