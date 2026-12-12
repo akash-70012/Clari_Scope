@@ -14,6 +14,7 @@ import { useProject } from "@/store";
 import { questions } from "@/engine/questions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { GlassCard } from "@/components/design-system";
 import { StatusBadge } from "./status";
 
 function BriefItemRow({
@@ -39,7 +40,7 @@ function BriefItemRow({
   };
 
   return (
-    <div className="p-4 border border-border rounded-md bg-card space-y-2">
+    <GlassCard className="p-4 rounded-xl space-y-2">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1 flex-1 min-w-[200px]">
           {editing ? (
@@ -104,7 +105,7 @@ function BriefItemRow({
           </Button>
         )}
       </div>
-    </div>
+    </GlassCard>
   );
 }
 

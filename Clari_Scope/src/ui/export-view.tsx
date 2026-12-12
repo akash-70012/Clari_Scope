@@ -5,6 +5,7 @@ import { useProject } from "@/store";
 import { safeLoad } from "@/store/storage";
 import { exportJson, exportMarkdown } from "@/engine/export";
 import { Button } from "@/components/ui/button";
+import { GlassCard, GradientButton, OutlineButton } from "@/components/design-system";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -74,51 +75,46 @@ export function ExportView({ onReset }: { onReset: () => void }) {
             marker.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={() => copyText(markdown, "Markdown brief")}>
+        <div className="flex flex-wrap gap-2.5 no-print">
+          <GradientButton onClick={() => copyText(markdown, "Markdown brief")}>
             <Copy size={14} /> Copy Markdown
-          </Button>
-          <Button
-            variant="outline"
+          </GradientButton>
+          <OutlineButton
             onClick={() => downloadFile("clariscope-brief.md", markdown, "text/markdown")}
           >
             <Download size={14} /> Download .md
-          </Button>
-          <Button
-            variant="outline"
+          </OutlineButton>
+          <OutlineButton
             onClick={() => downloadFile("clariscope-backup.json", json, "application/json")}
           >
             <FileJson size={14} /> Export JSON
-          </Button>
+          </OutlineButton>
         </div>
       </div>
 
-      <section className="border border-border rounded-md bg-card overflow-hidden">
-        <div className="panel-heading">
-          <span className="font-medium text-xs flex items-center gap-2">
-            <FileText size={14} /> Markdown Brief Preview (5 Sections)
+      <GlassCard className="overflow-hidden">
+        <div className="panel-heading bg-muted/40">
+          <span className="font-semibold text-xs flex items-center gap-2">
+            <FileText size={14} className="text-indigo-500" /> Markdown Brief Preview (5 Sections)
           </span>
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 text-xs"
+            className="h-7 text-xs no-print"
             onClick={() => copyText(json, "JSON state")}
           >
             <Copy size={12} /> Copy JSON
           </Button>
         </div>
-        <pre className="p-5 text-xs overflow-auto max-h-[420px] whitespace-pre-wrap break-words font-mono">
+        <pre className="p-5 text-xs overflow-auto max-h-[460px] whitespace-pre-wrap break-words font-mono leading-relaxed">
           {markdown}
         </pre>
-      </section>
+      </GlassCard>
 
-      <section
-        className="p-6 border border-border rounded-md bg-card space-y-4"
-        aria-label="Privacy and data controls"
-      >
+      <GlassCard className="p-6 space-y-4 no-print" aria-label="Privacy and data controls">
         <div className="flex items-center gap-2">
-          <LockKeyhole size={16} className="text-primary" />
-          <h2 className="font-semibold text-sm">Privacy &amp; Data Controls</h2>
+          <LockKeyhole size={16} className="text-indigo-500" />
+          <h2 className="font-display font-bold text-sm">Privacy &amp; Data Controls</h2>
         </div>
         <p className="text-xs text-muted-foreground leading-relaxed">
           All data stays in your browser (<code className="font-mono">localStorage</code> key{" "}
@@ -127,13 +123,12 @@ export function ExportView({ onReset }: { onReset: () => void }) {
         </p>
 
         <div className="flex flex-wrap gap-3 items-center">
-          <Button
-            variant="outline"
+          <OutlineButton
             size="sm"
             onClick={() => downloadFile("clariscope-backup.json", json, "application/json")}
           >
             <Download size={13} /> Export JSON backup
-          </Button>
+          </OutlineButton>
 
           <input
             ref={fileInputRef}
@@ -146,13 +141,13 @@ export function ExportView({ onReset }: { onReset: () => void }) {
               e.target.value = "";
             }}
           />
-          <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
+          <OutlineButton size="sm" onClick={() => fileInputRef.current?.click()}>
             <Upload size={13} /> Import JSON backup
-          </Button>
+          </OutlineButton>
 
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button variant="destructive" size="sm">
+              <Button variant="destructive" size="sm" className="rounded-xl">
                 <RotateCcw size={13} /> Clear all data
               </Button>
             </AlertDialogTrigger>
@@ -185,7 +180,7 @@ export function ExportView({ onReset }: { onReset: () => void }) {
             {importError}
           </p>
         )}
-      </section>
+      </GlassCard>
     </div>
   );
 }
