@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as DebugRouteImport } from './routes/debug'
 import { Route as QaRouteImport } from './routes/qa'
 import { Route as SelfcheckRouteImport } from './routes/selfcheck'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DebugRoute = DebugRouteImport.update({
@@ -44,6 +50,7 @@ const SelfcheckRoute = SelfcheckRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/debug': typeof DebugRoute
   '/qa': typeof QaRoute
   '/selfcheck': typeof SelfcheckRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/debug': typeof DebugRoute
   '/qa': typeof QaRoute
   '/selfcheck': typeof SelfcheckRoute
@@ -59,21 +67,23 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/debug': typeof DebugRoute
   '/qa': typeof QaRoute
   '/selfcheck': typeof SelfcheckRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/debug' | '/qa' | '/selfcheck'
+  fullPaths: '/' | '/about' | '/app' | '/debug' | '/qa' | '/selfcheck'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/debug' | '/qa' | '/selfcheck'
-  id: '__root__' | '/' | '/about' | '/debug' | '/qa' | '/selfcheck'
+  to: '/' | '/about' | '/app' | '/debug' | '/qa' | '/selfcheck'
+  id: '__root__' | '/' | '/about' | '/app' | '/debug' | '/qa' | '/selfcheck'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AppRoute: typeof AppRoute
   DebugRoute: typeof DebugRoute
   QaRoute: typeof QaRoute
   SelfcheckRoute: typeof SelfcheckRoute
@@ -93,6 +103,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/debug': {
@@ -122,6 +139,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AppRoute: AppRoute,
   DebugRoute: DebugRoute,
   QaRoute: QaRoute,
   SelfcheckRoute: SelfcheckRoute,

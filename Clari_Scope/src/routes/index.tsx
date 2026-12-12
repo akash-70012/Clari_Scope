@@ -1,16 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ProjectProvider } from "@/store";
-import { Workspace } from "@/ui/workspace";
+import { Landing } from "@/ui/landing";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ClariScope — Evidence-First Project Brief" },
+      { title: "ClariScope — Every Requirement Has Evidence" },
       {
         name: "description",
         content:
-          "A private, local project brief with exact source evidence, deterministic checks, and client clarification questions.",
+          "Paste a client message. ClariScope separates what was stated from what was guessed, asks the right questions, and keeps every change on record.",
       },
-      { property: "og:title", content: "ClariScope — Evidence-First Project Brief" },
+      { property: "og:title", content: "ClariScope — Every Requirement Has Evidence" },
       {
         property: "og:description",
         content:
@@ -20,9 +20,5 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => (
-    <ProjectProvider>
-      <Workspace />
-    </ProjectProvider>
-  ),
+  component: Landing,
 });
