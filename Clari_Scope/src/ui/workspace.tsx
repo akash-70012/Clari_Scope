@@ -49,6 +49,7 @@ import {
   OutlineButton,
 } from "@/components/design-system";
 import { ThemeToggle } from "@/lib/theme";
+import { useAuth } from "@/lib/auth";
 import { projectTypes, statuses, type ProjectType } from "@/types";
 import { useProject } from "@/store";
 import { validateInput, MAX_CHARS } from "@/engine/pipeline";
@@ -59,6 +60,7 @@ import { StatusBadge } from "./status";
 import { Review } from "./review";
 import { Ask } from "./ask";
 import { ExportView } from "./export-view";
+import { SaveToCloudButton, SignInDialogButton, UserAccountMenu } from "./cloud-controls";
 
 const steps = ["Paste", "Check", "Review", "Ask", "Merge", "Export"];
 
@@ -118,6 +120,7 @@ export function Workspace({
   initialSampleId?: string | undefined;
 }) {
   const { state, ready, recovery, check, reset } = useProject();
+  const { cloudEnabled, user } = useAuth();
   const [step, setStep] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
   const [projectType, setProjectType] = useState<ProjectType>("Website");
@@ -125,6 +128,7 @@ export function Workspace({
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
+  const [activeCloudId, setActiveCloudId] = useState<string | undefined>(undefined);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const initializedRef = useRef(false);
@@ -176,6 +180,7 @@ export function Workspace({
     setDraft("");
     setError(null);
     setDemoMode(false);
+    setActiveCloudId(undefined);
     setStep(0);
     setTimeout(() => textareaRef.current?.focus(), 60);
   };
@@ -369,6 +374,18 @@ export function Workspace({
 
             <ThemeToggle className="h-8 w-8" />
 
+            {/* Optional Cloud Auth & Save (hidden when VITE_SUPABASE_* env vars are absent) */}
+            {cloudEnabled && user && (
+              <SaveToCloudButton
+                state={state}
+                checked={checked}
+                activeCloudId={activeCloudId}
+                onSaved={(id) => setActiveCloudId(id)}
+              />
+            )}
+            {cloudEnabled && !user && <SignInDialogButton />}
+            {cloudEnabled && user && <UserAccountMenu />}
+
             {/* Overflow menu */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -498,6 +515,18 @@ export function Workspace({
           </div>
         </div>
       </header>
+
+      {/* Guest Local Mode Banner (shown only when cloud is configured and user is signed out) */}
+      {cloudEnabled && !user && (
+        <div className="border-b border-border bg-muted/50 no-print">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span className="flex items-center gap-2">
+              <LockKeyhole size={12} className="text-indigo-500 shrink-0" />
+              Local mode: your data stays on this device.
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* Demo Mode Banner */}
       {demoMode && (
